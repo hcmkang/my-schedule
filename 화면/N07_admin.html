@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- N07 관리자 화면. 직원용 주소에서만 열린다 -->
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스케줄 관리자</title>
+<link rel="stylesheet" href="/S08_style.css">
+<script type="module" src="/N07_admin.js"></script>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><div><h1>스케줄 관리자</h1><p>직원 전용입니다. 보고 고친 것은 모두 기록됩니다.</p></div><button id="out" hidden>로그아웃</button></div></div></header>
+<main class="wrap">
+  <form class="narrow" id="login" hidden>
+    <h2 id="loginName">직원 로그인</h2>
+    <label class="f" id="codeBox" hidden><span>설치 번호 (서버 창에 보입니다)</span><input id="code" autocomplete="off"></label>
+    <div id="keyBox" hidden><p>휴대폰의 인증 앱(Microsoft Authenticator, Google Authenticator 등)에서 계정을 직접 추가하고 아래 키를 적으세요. 이 키는 다시 보여 주지 않습니다.</p><label class="f"><span>인증 앱에 적을 키</span><input id="key" readonly></label></div>
+    <div id="rest"><label class="f"><span>이메일</span><input id="mail" type="email" autocomplete="username"></label>
+    <label class="f"><span>비밀번호 (10자 이상)</span><input id="pw" type="password" maxlength="200" autocomplete="current-password"></label>
+    <label class="f"><span>인증 앱의 여섯 자리 번호</span><input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label></div>
+    <p class="err" id="loginErr" role="alert"></p><div class="acts"><button class="primary" id="go">로그인</button></div>
+  </form>
+  <div id="desk" hidden>
+    <h2>서버 상태</h2><div class="box" id="state"></div>
+    <h2>조직</h2><div class="scroll" id="orgs"></div>
+    <h2 class="gap">문의</h2><div id="asks"></div>
+    <h2 class="gap">접속·변경 기록 (최근 300건)</h2><p class="note">고치거나 지울 수 없습니다. 회원과 일정은 번호로만 보입니다.</p><div class="scroll" id="audit"></div>
+  </div>
+</main>
+<dialog id="ask" aria-labelledby="askText"><p id="askText"></p><div class="acts"><button id="askNo">취소</button><button class="primary" id="askYes"></button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

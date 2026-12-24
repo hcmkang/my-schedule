@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- S08 화면 뼈대. 동작은 S01~S07, N01, N02 파일에 있다 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 스케줄</title>
+<link rel="stylesheet" href="/S08_style.css">
+<script type="module" src="/S07_start.js"></script>
+</head>
+<body>
+<!-- 로그인 전 (N01) -->
+<div id="door" hidden>
+  <header><div class="wrap"><div class="top"><div><h1>나의 스케줄</h1><p>내 일정과 우리 조직의 일정을 한곳에서 봅니다.</p></div></div></div></header>
+  <main class="wrap"><form class="narrow" id="doorForm" novalidate>
+    <h2 id="doorName">로그인</h2>
+    <p class="note" id="doorNote" hidden></p>
+    <label class="f" id="nameBox" hidden><span>이름</span><input id="dName" maxlength="30" autocomplete="name"></label>
+    <label class="f"><span>이메일</span><input id="dMail" type="email" maxlength="200" autocomplete="username"></label>
+    <label class="f"><span id="pwName">비밀번호</span><input id="dPw" type="password" maxlength="200" autocomplete="current-password"></label>
+    <div id="agreeBox" hidden>
+      <label class="agree"><input type="checkbox" id="dAgree"><span><a href="/terms.html" target="_blank">이용약관</a>과 <a href="/privacy.html" target="_blank">개인정보 안내</a>를 읽고 동의합니다.</span></label>
+      <label class="agree"><input type="checkbox" id="dOver"><span>만 14세 이상입니다.</span></label>
+    </div>
+    <p class="err" id="doorErr" role="alert"></p>
+    <div class="acts"><button type="button" id="doorSwap">처음이면 가입하기</button><button class="primary" id="doorGo">로그인</button></div>
+  </form></main>
+</div>
+
+<!-- 로그인한 뒤 -->
+<div id="app" hidden>
+  <header><div class="wrap">
+    <div class="top"><div><h1 id="date">나의 스케줄</h1><p id="sum">일정을 불러오는 중입니다.</p></div>
+      <button class="primary" id="add" disabled>일정 추가</button></div>
+    <nav aria-label="화면"><a href="#today">오늘</a><a href="#calendar">달력</a><a href="#search">찾기</a><a href="#org">조직</a><a href="#me">내 정보</a></nav>
+  </div></header>
+  <div class="wrap"><p id="status" role="status" hidden></p></div>
+  <main class="wrap" id="main">
+    <section id="v-today"><div class="cols"><div id="todayA"></div><div id="todayB"></div></div></section>
+    <section id="v-calendar" hidden>
+      <div class="month"><h2 id="mname"></h2><button id="prev" aria-label="이전 달">이전</button><button id="now">오늘</button><button id="next" aria-label="다음 달">다음</button></div>
+      <div class="chips" id="chips1"></div>
+      <div class="grid" id="grid"></div>
+      <div class="dayhead"><h2 id="selname"></h2><button id="addDay">이날에 추가</button></div>
+      <div id="dayList"></div>
+    </section>
+    <section id="v-search" hidden>
+      <label class="f"><span>제목, 장소, 메모에서 찾기</span><input id="q" type="search" autocomplete="off"></label>
+      <div class="chips" id="chips2"></div>
+      <div id="found"></div>
+    </section>
+    <section id="v-org" hidden></section>
+    <section id="v-me" hidden></section>
+  </main>
+</div>
+
+<!-- 일정 입력 창 (S05) -->
+<dialog id="dlg" aria-labelledby="dlgName"><form id="form" novalidate>
+  <h2 id="dlgName">일정 추가</h2>
+  <p class="note" id="info" hidden></p>
+  <fieldset id="fields">
+    <label class="f" id="calBox"><span>어느 달력</span><select id="calendarId"></select></label>
+    <p class="note" id="calNote" hidden>조직의 구성원 모두에게 보입니다.</p>
+    <fieldset><legend>종류</legend><div class="chips" id="types"></div></fieldset>
+    <label class="f"><span>제목</span><input id="title" maxlength="100" autocomplete="off"></label>
+    <div class="two">
+      <label class="f"><span id="startName">날짜</span><input id="start" type="date" max="2100-12-31"></label>
+      <label class="f" id="endBox"><span>끝나는 날 (여러 날일 때)</span><input id="end" type="date" max="2100-12-31"></label>
+    </div>
+    <div class="two">
+      <label class="f"><span id="fromName">시작 시간</span><input id="from" type="time"></label>
+      <label class="f" id="toBox"><span>끝 시간</span><input id="to" type="time"></label>
+    </div>
+    <label class="f" id="repBox"><span>되풀이</span><select id="repeat"><option value="none">안 함</option><option value="weekly">매주</option><option value="yearly">매년 (생일, 기념일)</option></select></label>
+    <div id="weekBox">
+      <fieldset><legend>요일</legend><div class="chips" id="days"></div></fieldset>
+      <label class="f"><span>마지막 날 (비워 두면 계속)</span><input id="until" type="date" max="2100-12-31"></label>
+      <div id="skipBox"></div>
+    </div>
+    <label class="f"><span>장소</span><input id="place" maxlength="100" autocomplete="off"></label>
+    <label class="f"><span>메모</span><textarea id="memo" maxlength="2000"></textarea></label>
+  </fieldset>
+  <p id="err" role="alert" hidden></p>
+  <div class="acts"><button type="button" class="danger" id="del">지우기</button><button type="button" id="skip"></button><button type="button" id="cancel">닫기</button><button class="primary" id="save">저장</button></div>
+</form></dialog>
+<dialog id="ask" aria-labelledby="askText"><p id="askText"></p><div class="acts"><button id="askNo">취소</button><button class="primary" id="askYes"></button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
